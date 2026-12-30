@@ -1,0 +1,300 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAEVA - Disease Detection and Prevention</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F6F5EF;--ink2:rgba(246,245,239,.74);--ink3:rgba(246,245,239,.5);--lime:#C8F169;--limeink:#13210f;--glass:rgba(255,255,255,.09);--glass2:rgba(255,255,255,.15);--line:rgba(255,255,255,.17);--ok:#8BE8A8;--warn:#FFC670;--bad:#FF9A92;--blue:#2563EB;--field:rgba(8,24,48,.38);
+--card:var(--glass);--bg2:var(--glass2);--t1:var(--ink);--t2:var(--ink2);--t3:var(--ink3);--soft:var(--glass)}
+[data-theme=light]{--ink:#172033;--ink2:#475569;--ink3:#94A3B8;--glass:#fff;--glass2:#EEF2F7;--line:#E2E8F0;--ok:#16A34A;--warn:#D97706;--bad:#DC2626;--field:#F7F9FC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.6 Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--ink);background:linear-gradient(158deg,#86a0bf 0%,#4a739f 36%,#26517f 72%,#1f4572 100%) fixed;min-height:100vh}
+[data-theme=light] body{background:#F4F7FB}
+nav{display:flex;align-items:center;gap:8px;padding:16px 32px;position:sticky;top:0;z-index:20;background:rgba(24,52,90,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+[data-theme=light] nav{background:rgba(255,255,255,.85)}
+nav b{font-weight:600;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:9px}nav b i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--lime);transform:rotate(-45deg);display:inline-block}
+nav a{color:var(--ink2);text-decoration:none;cursor:pointer;padding:6px 12px;border-radius:99px;font-size:14px}nav a:hover{color:var(--ink)}nav a.on{color:var(--lime)}
+[data-theme=light] nav a.on{color:#2563EB}
+button{font-family:inherit}button.p{background:var(--lime);color:var(--limeink);border:0;border-radius:99px;padding:11px 22px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s,filter .15s}button.p:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button.s{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:500;font-size:14px;cursor:pointer;backdrop-filter:blur(10px)}button.s:hover{background:var(--glass2)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:28px 28px 40px}section.v{display:none}section.v.on{display:block}
+h2{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.03em;margin:8px 0 22px}h3{font-weight:600}
+.hero{position:relative;min-height:min(80vh,740px)}
+.mega{font-size:clamp(54px,16.5vw,236px);font-weight:500;letter-spacing:-.05em;line-height:.9;margin:96px 0 0;text-align:center;user-select:none;white-space:nowrap;overflow:hidden}
+#hero-gl{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:min(640px,94vw);height:min(720px,88vh);z-index:2;cursor:grab}
+.hero .meta{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:30px;font-size:15px;position:relative;z-index:3}
+.by{font-size:clamp(15px,1.6vw,20px);font-weight:500}.sub{text-align:center;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);margin:26px 0 0}.hero .meta span:first-child,.hero .meta span:last-child{max-width:34%}
+.hero .herocta{position:absolute;left:50%;transform:translateX(-50%);top:min(500px,66vh);z-index:4}
+.hero-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;z-index:3}
+.pill{background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:14px 26px;backdrop-filter:blur(12px);color:var(--ink2)}
+.stats{display:flex;gap:26px;padding:20px 26px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}.stats b{display:block;font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1}.stats small{color:var(--ink2)}
+.side{text-align:center;max-width:260px;font-size:20px;line-height:1.3}.side a{display:block;margin-top:10px;font-size:15px;color:var(--lime);cursor:pointer}
+@media(max-width:860px){.hero{min-height:0}.hero .herocta{top:420px}.hero-bottom{position:static;margin-top:470px}.hero .meta span:first-child,.hero .meta span:last-child{max-width:46%;font-size:13px}nav{padding:12px 14px;flex-wrap:wrap}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--ink2)}.muted{color:var(--ink2)}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:inherit}input::placeholder,textarea::placeholder{color:var(--ink3)}option{color:#172033;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);cursor:pointer;font-size:13px}.chip.on{background:var(--lime);color:var(--limeink);border-color:var(--lime);font-weight:600}
+.bar{height:4px;background:var(--glass2);border-radius:4px;margin:6px 0 22px}.bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .25s}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#10221a}[data-theme=light] .tag{color:#fff}
+.alert{border:1px solid var(--bad);background:var(--glass);padding:18px;border-radius:18px}
+.work{display:grid;grid-template-columns:270px 1fr 310px;gap:14px;min-height:580px}
+.work .pn{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;font-size:13px;overflow:auto;backdrop-filter:blur(14px)}.work h4{margin:0 0 8px;font-size:12px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vw{background:#000;border:1px solid var(--line);border-radius:14px;text-align:center;padding:8px;color:#cfd8e6}.vw img{width:100%;background:#000;min-height:120px;border-radius:8px}.vw input{padding:0;background:none;border:0}
+.work input[type=range]{border:0;background:none;padding:0}.work input[type=checkbox]{accent-color:#C8F169}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}ul{padding-left:20px}details{margin:6px 0}summary{cursor:pointer}
+@media(max-width:980px){.work{grid-template-columns:1fr}.views{grid-template-columns:1fr}}
+#consent{position:fixed;inset:0;z-index:50;display:flex;padding:20px;background:rgba(5,15,30,.65);backdrop-filter:blur(6px);overflow:auto}#consent[hidden]{display:none}[data-theme=light] #consent .card{background:#fff!important}
+#auth{position:fixed;inset:0;z-index:100;overflow:auto;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(158deg,#86a0bf 0%,#4a739f 36%,#26517f 72%,#1f4572 100%)}[data-theme=light] #auth{background:#F4F7FB}#auth.on{display:flex}
+.authcard{width:min(540px,100%);margin:auto;background:rgba(20,48,84,.55)}[data-theme=light] .authcard{background:#fff}.dot{width:15px;height:15px;border-radius:50% 50% 50% 0;background:var(--lime);transform:rotate(-45deg);display:inline-block}
+.tabs{display:flex;gap:6px;background:var(--glass2);padding:4px;border-radius:99px;margin:16px 0 4px}.tabs button{flex:1;border:0;background:none;color:var(--ink2);padding:9px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer}.tabs button.on{background:var(--lime);color:var(--limeink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.err{color:var(--bad);min-height:22px;font-size:14px;margin-top:10px}.hint{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.pwwrap{position:relative}.pwwrap input{padding-right:64px}.pwwrap button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink2);font-size:12.5px;cursor:pointer}
+.terms{max-height:180px;overflow:auto;white-space:pre-wrap;font-size:12.5px;padding:12px;border-radius:14px;background:var(--field);border:1px solid var(--line);color:var(--ink2);margin-top:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0 0}.chk input{width:auto;margin-top:5px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+footer{padding:26px;text-align:center;color:var(--ink3);font-size:12.5px;max-width:900px;margin:0 auto}footer a{color:var(--ink2)}
+</style></head><body>
+<div id="auth" class="on" role="dialog" aria-modal="true" aria-labelledby="atitle"><div class="card authcard">
+<div style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:24px" id="atitle"><i class="dot"></i>PRAEVA</div>
+<p class="muted" style="margin:2px 0 0">Disease Detection and Prevention</p>
+<div class="tabs" role="tablist"><button type="button" id="tab-login" class="on" role="tab">Log in</button><button type="button" id="tab-signup" role="tab">Sign up</button></div>
+<form id="f-login" autocomplete="on"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required maxlength="254">
+<label for="l-pass">Password</label><div class="pwwrap"><input id="l-pass" type="password" autocomplete="current-password" required maxlength="256"><button type="button" data-pw="l-pass">Show</button></div>
+<div class="row"><button class="p" type="submit" style="width:100%">Log in</button></div></form>
+<form id="f-signup" autocomplete="on" hidden><div class="two"><div><label for="s-first">First name</label><input id="s-first" autocomplete="given-name" required maxlength="60"></div><div><label for="s-last">Last name</label><input id="s-last" autocomplete="family-name" required maxlength="60"></div></div>
+<div class="two"><div><label for="s-age">Age</label><input id="s-age" type="number" min="13" max="120" inputmode="numeric" required></div><div><label for="s-sex">Sex</label><select id="s-sex" required><option value="">Select</option><option value="female">Female</option><option value="male">Male</option><option value="intersex">Intersex</option><option value="prefer_not_to_say">Prefer not to say</option></select></div></div>
+<div id="s-minor" class="hint" style="color:var(--warn)" hidden>Under 18: use PRAEVA only with a parent or guardian's permission.</div>
+<label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required maxlength="254">
+<label for="s-pass">Password</label><div class="pwwrap"><input id="s-pass" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><button type="button" data-pw="s-pass">Show</button></div>
+<div class="hint" id="s-pwhint">At least 10 characters. A few random words works well. Don't use your name or email.</div>
+<details style="margin-top:14px"><summary>Read the Terms and Conditions</summary><div class="terms" id="terms-text" tabindex="0">Loading...</div></details>
+<label class="chk"><input type="checkbox" id="s-terms"><span>I have read and agree to the Terms and Conditions.</span></label>
+<div class="row"><button class="p" type="submit" style="width:100%">Create account</button></div></form>
+<div class="err" id="auth-err" role="alert" aria-live="polite"></div>
+<p class="hint" style="margin-top:6px">Your name, age, sex and email are stored encrypted. Your password is never stored, only a salted hash. Use HTTPS if you host this publicly.</p>
+</div></div>
+
+<nav inert><b><i></i>PRAEVA</b><a data-go="home" class="on">Home</a><a data-go="tech">Technology</a><a data-go="how">How it works</a><a data-go="assess">Assessment</a><a data-go="imaging">Imaging</a><a data-go="anatomy">3D anatomy</a><a data-go="settings">Settings</a><span id="who" class="muted" style="font-size:13px;margin:0 4px"></span><button class="s" id="logout" type="button">Log out</button><button class="s" id="theme" aria-label="Switch theme">Light mode</button><button class="p" data-go="assess" style="padding:9px 20px">Get started</button></nav>
+<main inert>
+<section class="v on" id="home"><div class="hero">
+<div class="mega" aria-hidden="true">PRAEVA</div><div id="hero-gl" title="Drag to rotate"></div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">PRAEVA: Disease Detection and Prevention</h1>
+<div class="meta"><span class="by">By: Nischit Shrestha</span><span style="text-align:right">Research prototype</span></div>
+<button class="p herocta" data-go="assess">Start an assessment</button>
+<div class="hero-bottom"><div class="pill">Preliminary information only. Not a diagnosis.</div>
+<div class="stats"><div><b>2,732</b><small>Anatomical<br>structures</small></div><div><b>3</b><small>AI providers<br>supported</small></div><div><b>2</b><small>Scan formats<br>DICOM, NIfTI</small></div></div>
+<div class="side">Open anatomical data, running on your own server.<a data-go="tech">Learn more</a></div></div></div>
+<p class="sub">Disease Detection and Prevention</p>
+<div class="grid" style="margin-top:30px"><div class="card"><h3>Symptom assessment</h3><p>Structured intake, an independent emergency check, then a language model returns a schema-validated preliminary summary.</p></div>
+<div class="card"><h3>Medical imaging viewer</h3><p>Upload DICOM or NIfTI and inspect axial, coronal and sagittal slices with window and level controls.</p></div>
+<div class="card"><h3>Honest by design</h3><p>No finding is shown unless a trained model produced it. Every result says what it is not.</p></div></div><div class="card" style="margin-top:22px"><h3>Important disclaimers</h3><ul class="muted" style="margin:8px 0 0">
+<li><b>Not medical advice.</b> PRAEVA is a research prototype and not a medical device. It does not diagnose, treat or prevent any condition.</li>
+<li><b>Results may be inaccurate.</b> AI output can be wrong, incomplete or out of date. Always confirm with a qualified health professional.</li>
+<li><b>Your data may be collected by AI providers.</b> Assessment text is sent to a third-party AI model (for example Google Gemini). The provider may store it and, on some plans including free tiers, use it to improve its products. Do not enter names, contact details or other identifying information.</li>
+<li><b>Emergencies.</b> If you may be having a medical emergency, contact your local emergency number now.</li>
+<li><b>Anatomy models</b> are generic reference models, not your own anatomy. Scan analysis only reports what a configured, validated model finds.</li></ul></div></section>
+
+<section class="v" id="tech"><h2>Technology</h2><div class="grid">
+<div class="card"><h3>Language models</h3><p>Gemini, OpenAI and Claude behind one interface with retries and fallback. They interpret patient text only.</p></div>
+<div class="card"><h3>Imaging models</h3><p>Classification and segmentation come from dedicated imaging models (PyTorch/MONAI), never from a chat model.</p></div>
+<div class="card"><h3>Safety</h3><p>Rule-based emergency detection runs before and independently of any AI call.</p></div></div></section>
+
+<section class="v" id="how"><h2>How it works</h2><ol><li>Describe symptoms in five short steps.</li><li>Emergency patterns are checked first.</li><li>The selected provider returns structured JSON, validated against a schema.</li><li>For imaging, upload a scan; it is read with geometry preserved and shown in three planes.</li><li>If an imaging model is configured, it reports a classification with its limits. Otherwise the viewer says so.</li></ol></section>
+
+<section class="v" id="assess"><h2>New assessment</h2><div class="card" style="max-width:720px"><div class="bar"><i id="prog"></i></div><div id="step"></div>
+<div class="row"><button class="s" id="back">Back</button><button class="p" id="next">Continue</button></div></div><div id="result" style="max-width:720px;margin-top:20px"></div></section>
+
+<section class="v" id="imaging"><h2>Medical imaging workspace</h2>
+<div class="work"><div class="pn"><h4>Scan</h4><input type="file" id="files" multiple accept=".dcm,.dicom,.nii,.nii.gz"><div class="row"><button class="p" id="up">Upload</button><button class="s" id="purge">Delete scan</button></div>
+<div id="meta" style="margin-top:12px" class="muted">No scan loaded. Upload one DICOM series or one NIfTI file.</div>
+<h4 style="margin-top:16px">Window / level</h4><label>Center</label><input type="range" id="wc" min="-1000" max="3000" value="0"><label>Width</label><input type="range" id="ww" min="1" max="4000" value="400"><label style="font-weight:400"><input type="checkbox" id="auto" checked style="width:auto"> Auto contrast</label></div>
+<div class="pn"><h4>Slices (original, unannotated)</h4><div class="views" id="views"></div>
+<p class="muted" style="margin-top:12px">3D organ view and tumour overlays need a reference mesh set and a trained segmentation model. Neither is bundled, so none is shown.</p></div>
+<div class="pn"><h4>AI findings</h4><button class="s" id="cls">Run imaging model</button><div id="find" style="margin-top:12px" class="muted">No analysis run.</div></div></div></section>
+
+<section class="v" id="anatomy"><h2>3D anatomy</h2><p class="muted" style="margin:-10px 0 16px">Click any structure to identify it, or search by name. Groups other than the defaults load when you switch them on.</p>
+<div class="work" style="grid-template-columns:240px 1fr"><div class="pn"><h4>Systems and organs</h4><div id="layers"></div>
+<h4 style="margin-top:14px">Opacity</h4><input type="range" id="op" min="10" max="100" value="100">
+<h4 style="margin-top:14px">Cross-section (axial cut)</h4><label style="font-weight:400"><input type="checkbox" id="clip" style="width:auto"> Enable</label><input type="range" id="clipy" min="0" max="100" value="50">
+<div class="row"><button class="s" id="reset">Reset view</button></div><div class="row" style="margin-top:8px"><button class="s" data-focus="brain">Brain</button><button class="s" data-focus="heart">Heart</button><button class="s" data-focus="torso">Torso</button><button class="s" data-focus="all">Body</button></div><div class="row" style="margin-top:8px"><button class="s" id="iso">Isolate selected</button><button class="s" id="showall">Show all</button></div>
+<h4 style="margin-top:14px">Your scan</h4><button class="s" id="mkmesh">Build surface from uploaded scan</button><div id="mnote" class="muted" style="margin-top:8px">Upload a scan in Imaging first.</div></div>
+<div class="pn" style="padding:0;position:relative;min-height:520px"><div id="gl" style="position:absolute;inset:0"></div><div id="gl-sel" style="position:absolute;left:14px;top:12px;font-size:15px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.7);pointer-events:none"></div><div id="gl-note" style="position:absolute;left:12px;bottom:10px;font-size:12px;color:#9AA9BF;max-width:80%"></div></div></div>
+<p class="muted" id="credit"><b>Credit:</b> 3D anatomy from <a href="https://www.z-anatomy.com" target="_blank" rel="noopener" style="color:var(--lime)">Z-Anatomy</a>, the open source atlas of anatomy, licensed CC BY-SA. Converted to glTF and simplified for web display, with colours approximated from the atlas materials. These are generic <b>reference models</b>, not your anatomy. The blue surface, if built, comes from your own scan.</p></section>
+<section class="v" id="settings"><h2>AI providers</h2><div id="prov" class="grid"></div><p class="muted">API keys and model IDs live in the server's .env file and are never sent to the browser.</p><div class="card" id="acct" style="margin-top:20px;max-width:640px"><h3>Your account</h3><div id="acct-info" class="muted"></div>
+<details style="margin-top:14px"><summary>Delete my account and all my data</summary><p class="muted">This permanently deletes your profile, saved results and sessions. Enter your password to confirm.</p>
+<input type="password" id="del-pw" autocomplete="current-password" placeholder="Password" maxlength="256"><div class="row"><button class="s" id="del-go" type="button" style="border-color:var(--bad);color:var(--bad)">Delete permanently</button></div><div class="err" id="del-err" role="alert"></div></details></div></section>
+<div id="consent" role="dialog" aria-modal="true" aria-labelledby="ctitle" hidden><div class="card" style="max-width:640px;margin:auto;background:rgba(20,48,84,.92)">
+<h3 id="ctitle" style="font-size:20px">Before you continue</h3>
+<ul class="muted"><li>This is <b>not medical advice</b> or a diagnosis.</li><li>Results <b>may not be accurate</b> and can be incomplete or wrong.</li><li>What you submit is sent to a third-party <b>AI provider, which may collect and store it</b> and, on some plans, use it to improve its products.</li><li>In an emergency, contact local emergency services instead.</li></ul>
+<p><b>By clicking “I agree to the disclaimers”, you confirm you have read and accepted them. Results are shown only after you agree.</b></p>
+<div class="row"><button class="s" id="c-no">Cancel</button><button class="p" id="c-yes">I agree to the disclaimers</button></div></div></div>
+</main><footer>PRAEVA is a research prototype, not a medical device, and results may be inaccurate. Data you submit may be collected by the AI provider. Not a substitute for a qualified health professional.<br>3D anatomy: Z-Anatomy (z-anatomy.com), CC BY-SA. Models are generic reference anatomy, not patient anatomy.</footer>
+<script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/DRACOLoader.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function go(id){$$("nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===id));$$("section.v").forEach(s=>s.classList.toggle("on",s.id===id));if(id==="settings")loadStatus();if(id==="anatomy")initGL();scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+$("#theme").onclick=()=>{const d=document.documentElement,l=d.dataset.theme==="light";d.dataset.theme=l?"":"light";$("#theme").textContent=l?"Light mode":"Dark mode"};
+/* ---- assessment ---- */
+const COMMON=["Fever","Cough","Headache","Fatigue","Sore throat","Nausea","Abdominal pain","Rash","Dizziness","Back pain","Joint pain","Shortness of breath"];
+const A={age_group:"18_39",sex:"",symptoms:[],duration:"",severity:"mild",conditions:"",medications:"",notes:"",consent:false};let st=0;
+const steps=[
+()=>`<label>Age group</label><select id="age"><option value="under_18">Under 18</option><option value="18_39">18-39</option><option value="40_64">40-64</option><option value="65_plus">65 or older</option></select>
+<label>Sex (only if relevant)</label><select id="sex"><option value="">Prefer not to say</option><option>female</option><option>male</option><option>intersex</option></select><p class="muted">Don't enter your name or other identifying details. Your answers are sent to the AI provider you configured (for Gemini's free tier, Google may use submitted content to improve its products), so avoid real personal health details while testing.</p>`,
+()=>`<label>Search or add a symptom</label><input id="sq" placeholder="Type to filter, press Enter to add your own"><div class="chips" id="chips"></div>`,
+()=>`<label>How long have you had these symptoms?</label><input id="dur" placeholder="e.g. 3 days"><label>Severity</label><select id="sev"><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select>`,
+()=>`<label>Existing conditions (comma separated)</label><input id="cond"><label>Current medications (comma separated)</label><input id="med"><label>Anything else</label><textarea id="notes" rows="3"></textarea>`,
+()=>`<p><b>Review</b></p><div class="kv" style="border-color:var(--line)"><span>Age group</span><span>${esc(A.age_group)}</span></div><div class="kv" style="border-color:var(--line)"><span>Symptoms</span><span>${esc(A.symptoms.join(", "))}</span></div><div class="kv" style="border-color:var(--line)"><span>Duration</span><span>${esc(A.duration)}</span></div><div class="kv" style="border-color:var(--line)"><span>Severity</span><span>${esc(A.severity)}</span></div>
+<label style="font-weight:400"><input type="checkbox" id="cons" style="width:auto"> Save this result to my history (otherwise nothing is stored)</label>`];
+function chips(q=""){const all=[...new Set([...COMMON,...A.symptoms])].filter(s=>s.toLowerCase().includes(q.toLowerCase()));$("#chips").innerHTML=all.map(s=>`<span class="chip ${A.symptoms.includes(s)?"on":""}" tabindex="0" data-s="${esc(s)}">${esc(s)}</span>`).join("")}
+function render(){$("#prog").style.width=((st+1)/steps.length*100)+"%";$("#step").innerHTML=steps[st]();$("#back").style.visibility=st?"visible":"hidden";$("#next").textContent=st===steps.length-1?"Submit":"Continue";
+ if(st===0){$("#age").value=A.age_group;$("#sex").value=A.sex}
+ if(st===1){chips();$("#sq").oninput=e=>chips(e.target.value);$("#sq").onkeydown=e=>{if(e.key==="Enter"&&e.target.value.trim()){const v=e.target.value.trim().slice(0,80);if(!A.symptoms.includes(v))A.symptoms.push(v);e.target.value="";chips()}}}
+ if(st===2){$("#dur").value=A.duration;$("#sev").value=A.severity}
+ if(st===3){$("#cond").value=A.conditions;$("#med").value=A.medications;$("#notes").value=A.notes}}
+document.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){const s=c.dataset.s;A.symptoms=A.symptoms.includes(s)?A.symptoms.filter(x=>x!==s):[...A.symptoms,s];chips($("#sq").value)}});
+function collect(){if(st===0){A.age_group=$("#age").value;A.sex=$("#sex").value}if(st===2){A.duration=$("#dur").value.trim();A.severity=$("#sev").value}if(st===3){A.conditions=$("#cond").value;A.medications=$("#med").value;A.notes=$("#notes").value}if(st===4)A.consent=$("#cons").checked}
+$("#back").onclick=()=>{collect();st--;render()};
+const askConsent=()=>new Promise(r=>{const m=$("#consent");m.hidden=false;$("#c-yes").focus();const done=v=>{m.hidden=true;m.onkeydown=null;r(v)};$("#c-yes").onclick=()=>done(true);$("#c-no").onclick=()=>done(false);m.onkeydown=e=>{if(e.key==="Escape")done(false)}});
+$("#next").onclick=async()=>{collect();
+ if(st===1&&!A.symptoms.length)return alert("Add at least one symptom.");if(st===2&&!A.duration)return alert("Enter how long you've had the symptoms.");
+ if(st<steps.length-1){st++;return render()}
+ const list=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+ const body={age_group:A.age_group,sex:A.sex||null,symptoms:A.symptoms,duration:A.duration,severity:A.severity,conditions:list(A.conditions),medications:list(A.medications),notes:A.notes,consent_to_save:A.consent};
+ if(!await askConsent())return;body.accepted_disclaimers=true;
+ $("#result").innerHTML=`<div class="card">Checking for emergency signs, then analysing...</div>`;
+ try{const r=await fetch("/api/assess",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});showResult(await r.json(),r.ok)}catch{$("#result").innerHTML=`<div class="card">Can't reach the server. Check that the backend is running.</div>`}};
+function showResult(d,ok){const R=$("#result");
+ if(d.emergency)return R.innerHTML=`<div class="alert"><b>Possible emergency</b><p>${esc(d.message)}</p></div>`;
+ if(!ok)return R.innerHTML=`<div class="card"><b>${esc(d.error)}</b><p class="muted">${esc(d.detail||"")}</p></div>`;
+ const col={emergency:"--bad",urgent:"--bad",soon:"--warn",routine:"--ok",self_care:"--ok"}[d.urgency];
+ const L=a=>a?.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="muted">None reported.</p>`;
+ R.innerHTML=`<div class="card"><span class="tag" style="background:var(${col})">${esc(d.urgency.replace("_"," "))}</span> <span class="muted">via ${esc(d.provider)}</span>${d.minor_notice?`<p><b>${esc(d.minor_notice)}</b></p>`:""}<p>${esc(d.summary)}</p>
+ <h3>Potential conditions</h3>${d.potential_conditions.map(c=>`<details><summary><b>${esc(c.name)}</b></summary><p>${esc(c.why_relevant)}</p><p class="muted">Fits: ${esc(c.supporting_symptoms.join(", ")||"-")}<br>Doesn't fit: ${esc(c.non_fitting_symptoms.join(", ")||"-")}</p></details>`).join("")}
+ <h3>Warning signs</h3>${L(d.warning_signs)}<h3>Recommended next steps</h3>${L(d.recommended_next_steps)}<h3>Missing information</h3>${L(d.missing_information)}<h3>Follow-up questions</h3>${L(d.follow_up_questions)}
+ <h3>References</h3>${L(d.reference_sources)}<h3>Limitations</h3><p>${esc(d.limitations)}</p><p class="muted">${esc(d.disclaimer)}</p></div>`}
+render();
+/* ---- imaging ---- */
+let SID=null,N={axial:1,coronal:1,sagittal:1},IDX={axial:0,coronal:0,sagittal:0};
+async function jf(u,o){const r=await fetch(u,o);return r.json()}
+$("#up").onclick=async()=>{const f=$("#files").files;if(!f.length)return alert("Choose a DICOM or NIfTI file first.");const fd=new FormData();[...f].forEach(x=>fd.append("files",x));
+ $("#meta").textContent="Uploading and validating...";const r=await fetch("/api/imaging/upload",{method:"POST",body:fd});const d=await r.json();
+ if(!r.ok){$("#meta").innerHTML=`<span style="color:var(--bad)">${esc(d.error)}</span>`;return}
+ SID=d.session;const i=d.info;const [z,y,x]=i.shape_zyx;N={axial:z,coronal:y,sagittal:x};IDX={axial:z>>1,coronal:y>>1,sagittal:x>>1};
+ const lo=Math.floor(i.intensity_range[0]),hi=Math.ceil(i.intensity_range[1]);$("#wc").min=lo;$("#wc").max=hi;$("#wc").value=(lo+hi)/2;$("#ww").max=Math.max(1,hi-lo);$("#ww").value=Math.max(1,hi-lo);
+ $("#meta").innerHTML=[["Source",i.source],["Modality",i.modality],["Size (x,y,z)",`${x} x ${y} x ${z}`],["Spacing mm",i.spacing_mm_xyz.map(v=>v.toFixed(2)).join(" x ")],["Orientation",i.orientation]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join("");
+ buildViews()};
+function buildViews(){$("#views").innerHTML=["axial","coronal","sagittal"].map(p=>`<div class="vw"><small>${p}</small><img id="im_${p}" alt="${p} slice"><input type="range" id="sl_${p}" min="0" max="${N[p]-1}" value="${IDX[p]}"><small id="lb_${p}"></small></div>`).join("");
+ ["axial","coronal","sagittal"].forEach(p=>{$("#sl_"+p).oninput=e=>{IDX[p]=+e.target.value;draw(p)};draw(p)})}
+function draw(p){if(!SID)return;const q=$("#auto").checked?"":`?center=${$("#wc").value}&width=${$("#ww").value}`;$("#im_"+p).src=`/api/imaging/${SID}/slice/${p}/${IDX[p]}${q}`;$("#lb_"+p).textContent=`${IDX[p]+1} / ${N[p]}`}
+["wc","ww","auto"].forEach(i=>$("#"+i).oninput=()=>["axial","coronal","sagittal"].forEach(draw));
+$("#purge").onclick=async()=>{if(SID)await fetch("/api/imaging/"+SID,{method:"DELETE"});SID=null;$("#views").innerHTML="";$("#meta").textContent="Scan deleted.";$("#find").textContent="No analysis run."};
+$("#cls").onclick=async()=>{if(!SID)return alert("Upload a scan first.");const d=await jf(`/api/imaging/${SID}/classify?slice=${IDX.axial}`,{method:"POST"});
+ if(!d.available){$("#find").innerHTML=`<b>No model result</b><p>${esc(d.reason)}</p><p>${esc(d.segmentation.reason)}</p>`;return}
+ $("#find").innerHTML=`<b>Suspected finding (classification only)</b>${Object.entries(d.probabilities_uncalibrated).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><span>${(v*100).toFixed(1)}%</span></div>`).join("")}<p>Slice ${d.slice_index+1}. Scores are uncalibrated. ${esc(d.segmentation.reason)}</p><p>${esc(d.notice)}</p><p>Validation: ${esc(d.model_card.validation)}</p>`};
+/* ---- settings ---- */
+async function loadStatus(){const d=await jf("/api/status");$("#prov").innerHTML=d.providers.map(p=>`<div class="card"><h3>${esc(p.provider)}</h3><p>Model: ${esc(p.model||"not set")}</p><p><span class="tag" style="background:var(${p.configured?"--ok":"--t3"})">${p.configured?"configured":"not configured"}</span></p><p style="margin-top:12px"><button class="s" data-test="${esc(p.provider)}">Test connection</button></p><p id="t_${esc(p.provider)}" style="margin-top:8px;font-size:13px;word-break:break-word"></p></div>`).join("")+`<div class="card"><h3>Imaging model</h3><p><span class="tag" style="background:var(${d.imaging_model.loaded?"--ok":"--t3"})">${d.imaging_model.loaded?"loaded":"not loaded"}</span></p><p class="muted">${esc(d.imaging_model.model_card.scope)}</p></div>`}
+
+/* ---- 3D (three.js bundled locally in /vendor) ---- */
+let G=null;
+/* Z-Anatomy glTF: metres, y up, front toward +z, patient left toward +x. */
+function stage(el,o={}){
+ const rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.outputEncoding=THREE.sRGBEncoding;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.localClippingEnabled=true;el.appendChild(rd.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.01,100);
+ const es=new THREE.Scene(),bx=(x,y,z,w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);es.add(m)};
+ es.background=new THREE.Color(0x4a6584);bx(0,8,6,10,.4,10,0xffffff);bx(-8,2,4,.4,6,8,0xdfe9f5);bx(8,2,-2,.4,6,8,0xbcd0e6);bx(0,-6,0,12,.2,12,0x8fa6c0);
+ sc.environment=new THREE.PMREMGenerator(rd).fromScene(es,.03).texture;
+ sc.add(new THREE.HemisphereLight(0xffffff,0x35557f,.35));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(.3,.5,.8);cam.add(dl);sc.add(cam);
+ const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.autoRotate=!!o.auto;ctl.autoRotateSpeed=1.4;
+ const grp=new THREE.Group();sc.add(grp);
+ const S={sc,cam,rd,ctl,grp,box:null,framed:false};
+ S.fit=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();if(!S.framed&&S.box){S.frame();}};
+ S.frame=(k=1.1)=>{if(!S.box)return;const c=S.box.getCenter(new THREE.Vector3()),z=S.box.getSize(new THREE.Vector3()),t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  const r=Math.max(z.y/(2*t),z.x/(2*t*cam.aspect))*k+z.z/2;ctl.target.copy(c);cam.position.set(c.x,c.y,c.z+r);cam.near=r/40;cam.far=r*40;cam.updateProjectionMatrix();ctl.update();S.framed=true};
+ new ResizeObserver(S.fit).observe(el);S.fit();(function loop(){requestAnimationFrame(loop);ctl.update();rd.render(sc,cam)})();return S}
+const DR=new THREE.DRACOLoader().setDecoderPath("/vendor/draco/");
+const glb=u=>new Promise((ok,no)=>{const l=new THREE.GLTFLoader();l.setDRACOLoader(DR);l.load(u,ok,undefined,()=>no(new Error(u.split("/").pop()+" could not be loaded")))});
+const smooth=(o,mat,nrm=true)=>o.traverse(x=>{if(x.isMesh){x.material=mat();if(nrm)x.geometry.computeVertexNormals()}});
+async function initHero(){const el=$("#hero-gl");if(!el||!window.THREE)return;
+ try{const S=stage(el,{auto:true});S.ctl.enableZoom=false;S.ctl.enablePan=false;const g=await glb("/assets/anatomy/z/heart.glb");
+  smooth(g.scene,()=>new THREE.MeshPhysicalMaterial({color:0xd9dde3,roughness:.34,metalness:0,clearcoat:.7,clearcoatRoughness:.18,envMapIntensity:.55,side:THREE.DoubleSide}),false);
+  S.grp.add(g.scene);S.grp.updateMatrixWorld(true);S.box=new THREE.Box3().setFromObject(S.grp);S.framed=false;S.fit();S.frame(1.0)}
+ catch(e){console.error("hero 3D:",e)}}
+let ZM=null;const ZS={},ZG={};const ZDEFAULT=["heart","respiratory","digestive","urinary","endocrine","genital","cns"],TORSO=["heart","respiratory","digestive","urinary","endocrine","genital"];
+const isVis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
+const zid=o=>{while(o){if(o.userData&&o.userData.zname)return o.userData.zname;o=o.parent}return null};
+async function addGroup(k){const S=G;if(S.meshes[k])return;if(S.loading[k])return S.loading[k];
+ S.loading[k]=(async()=>{const g=await glb(`/assets/anatomy/${ZG[k].glb}`);const seen=new Set();
+  g.scene.traverse(x=>{if(x.userData&&x.userData.zname)S.nodes[x.userData.zname]=x;if(x.isMesh&&!seen.has(x.material)){seen.add(x.material);const m=x.material;m.clippingPlanes=[S.plane];m.side=THREE.DoubleSide;m.envMapIntensity=.55;if(S.opacity<1){m.transparent=true;m.opacity=S.opacity}}});
+  S.grp.add(g.scene);S.meshes[k]=g.scene;S.grp.updateMatrixWorld(true)})();return S.loading[k]}
+async function setGroup(k,on){if(on&&!G.meshes[k]){$("#gl-note").textContent="Loading "+ZG[k].label+"...";try{await addGroup(k)}catch(e){$("#gl-note").textContent=e.message;return}$("#gl-note").textContent=NOTE}
+ if(G.meshes[k])G.meshes[k].visible=on;const c=document.querySelector(`[data-g="${k}"]`);if(c)c.checked=on}
+const NOTE="3D models: Z-Anatomy (z-anatomy.com), CC BY-SA. Converted and simplified for web display. Generic anatomy, not yours.";
+async function initGL(){if(G||!window.THREE)return;const note=$("#gl-note"),el=$("#gl");el.innerHTML="";
+ try{const S=stage(el);S.plane=new THREE.Plane(new THREE.Vector3(0,-1,0),1e9);S.meshes={};S.loading={};S.nodes={};S.opacity=1;S.sel=null;G=S;
+  ZM=await jf("/assets/anatomy/z_manifest.json");let n=0;ZM.groups.forEach(g=>{ZG[g.key]=g;g.structures.forEach(([id,l])=>{ZS[id]={g:g.key,l};n++})});
+  $("#layers").innerHTML=`<input id="zq" placeholder="Search ${n.toLocaleString()} structures..." autocomplete="off"><div id="zres" style="margin:6px 0 10px"></div>`+ZM.groups.map(g=>`<label style="font-weight:400;margin:4px 0"><input type="checkbox" data-g="${g.key}" ${ZDEFAULT.includes(g.key)?"checked":""} style="width:auto"> ${esc(g.label)} <span style="color:var(--ink3)">${g.count}</span></label>`).join("");
+  note.textContent="Loading default structures...";await Promise.all(ZDEFAULT.map(addGroup));
+  S.grp.updateMatrixWorld(true);S.box=new THREE.Box3().setFromObject(S.grp);S.framed=false;S.fit();focusOn(TORSO);note.textContent=NOTE;
+  let down=null;const cv=S.rd.domElement;cv.addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);
+  cv.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),S.cam);
+   const vis=Object.values(S.meshes).filter(m=>m.visible),h=ray.intersectObjects(vis,true).find(i=>isVis(i.object));selectStructure(h?zid(h.object):null)})}
+ catch(e){G=null;note.textContent="3D view failed: "+e.message+" (your browser may have WebGL disabled)";console.error(e)}}
+function selectStructure(id){if(!G)return;if(G.sel&&G.nodes[G.sel])G.nodes[G.sel].traverse(x=>{if(x.isMesh&&x.userData._m){x.material.dispose();x.material=x.userData._m;delete x.userData._m}});G.sel=id;
+ if(!id||!G.nodes[id]){G.sel=null;$("#gl-sel").textContent="";return}
+ G.nodes[id].traverse(x=>{if(x.isMesh){x.userData._m=x.material;x.material=x.material.clone();x.material.emissive=new THREE.Color(0x2a4d8f)}});
+ const m=ZS[id];$("#gl-sel").innerHTML=`${esc(m.l)} <span style="font-weight:400;color:var(--ink2)">· ${esc(ZG[m.g].label)}</span>`}
+function focusBox(b){if(!G||!G.box||b.isEmpty())return;const whole=G.box;G.box=b;G.frame(1.2);G.box=whole}
+function focusOn(keys){if(!G)return;G.grp.updateMatrixWorld(true);const b=new THREE.Box3();keys.forEach(k=>G.meshes[k]&&b.union(new THREE.Box3().setFromObject(G.meshes[k])));focusBox(b)}
+document.addEventListener("click",async e=>{const f=e.target.closest("[data-focus]");if(!f||!G)return;const v=f.dataset.focus;
+ if(v==="all"){await setGroup("skeletal",true);syncBoxes();focusOn(Object.keys(G.meshes))}else focusOn(v==="torso"?TORSO:[v==="brain"?"cns":v])});
+function syncBoxes(){G.grp.updateMatrixWorld(true);G.box=new THREE.Box3().setFromObject(G.grp)}
+function clipUpdate(){if(!G||!G.box)return;syncBoxes();const on=$("#clip").checked,b=G.box,y=b.min.y+(b.max.y-b.min.y)*($("#clipy").value/100);G.plane.constant=on?y:1e9}
+async function showStructure(id){const m=ZS[id];await setGroup(m.g,true);const o=G.nodes[id];if(!o)return;o.visible=true;selectStructure(id);G.grp.updateMatrixWorld(true);focusBox(new THREE.Box3().setFromObject(o).expandByScalar(.03))}
+document.addEventListener("input",async e=>{if(!G)return;const t=e.target;
+ if(t.id==="zq"){const q=t.value.trim().toLowerCase(),R=$("#zres");if(q.length<2){R.innerHTML="";return}const hits=[];for(const id in ZS){if(ZS[id].l.toLowerCase().includes(q)){hits.push(id);if(hits.length>=25)break}}
+  R.innerHTML=hits.length?hits.map(id=>`<div class="chip" style="display:block;margin:3px 0;border-radius:12px" tabindex="0" data-show="${esc(id)}">${esc(ZS[id].l)} <span style="color:var(--ink3)">${esc(ZG[ZS[id].g].label)}</span></div>`).join(""):`<span class="muted">No match.</span>`}
+ if(t.dataset.g)await setGroup(t.dataset.g,t.checked);
+ if(t.id==="op"){const o=t.value/100;G.opacity=o;const seen=new Set();Object.values(G.meshes).forEach(m=>m.traverse(x=>{if(x.isMesh&&!seen.has(x.material)){seen.add(x.material);x.material.opacity=o;x.material.transparent=o<1;x.material.needsUpdate=true}}))}
+ if(t.id==="clip"||t.id==="clipy")clipUpdate()});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-show]");if(r&&G)showStructure(r.dataset.show)});
+$("#iso").onclick=async()=>{if(!G||!G.sel)return alert("Click a structure in the 3D view first.");const m=ZS[G.sel],keep=G.nodes[G.sel];
+ for(const k of Object.keys(G.meshes))await setGroup(k,k===m.g);G.meshes[m.g].traverse(x=>{if(x.userData&&x.userData.zname)x.visible=false});let o=keep;while(o&&o!==G.meshes[m.g]){o.visible=true;o=o.parent}keep.traverse(x=>x.visible=true)};
+$("#showall").onclick=async()=>{if(!G)return;Object.values(G.nodes).forEach(x=>x.visible=true);for(const k of Object.keys(ZG))await setGroup(k,ZDEFAULT.includes(k)||(G.meshes[k]&&G.meshes[k].visible))};
+$("#reset").onclick=()=>focusOn(TORSO);
+$("#mkmesh").onclick=async()=>{if(!SID)return alert("Upload a scan in Imaging first.");await initGL();if(!G)return;$("#mnote").textContent="Building surface...";
+ const r=await fetch(`/api/imaging/${SID}/mesh`);if(!r.ok){$("#mnote").textContent=(await r.json()).error;return}
+ const info=JSON.parse(r.headers.get("X-Mesh-Info"));const buf=await r.arrayBuffer();
+ new THREE.GLTFLoader().parse(buf,"",g=>{if(G.patient)G.sc.remove(G.patient);smooth(g.scene,()=>new THREE.MeshStandardMaterial({color:0x2563EB,roughness:.45,side:THREE.DoubleSide,transparent:true,opacity:.9}));
+  const sz=G.box.getSize(new THREE.Vector3()),c=G.box.getCenter(new THREE.Vector3());g.scene.position.set(G.box.max.x+sz.x*.45,c.y,c.z);G.sc.add(g.scene);G.patient=g.scene;
+  $("#mnote").innerHTML=`${esc(info.notice)}<br>Level ${info.level.toFixed(0)}, ${info.faces.toLocaleString()} faces, extent ${info.extent_mm.join(" x ")} mm.<br>Shown beside the reference models, not registered to them. Axes are as stored in the file.`},e=>{$("#mnote").textContent="Could not display the surface."})};
+/* ---- provider test buttons ---- */
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-test]");if(!b)return;const out=$("#t_"+b.dataset.test);out.textContent="Testing...";
+ try{const d=await jf(`/api/providers/${b.dataset.test}/test`,{method:"POST"});out.innerHTML=d.ok?`<span style="color:var(--ok)">Connected (${esc(d.model)})</span>`:`<span style="color:var(--bad)">${esc(d.error)}</span>`}catch{out.textContent="Server not reachable"}});
+/* ---- accounts ---- */
+let CSRF=null,USER=null,TV="",booted=false;const _fetch=window.fetch.bind(window);
+window.fetch=(u,o={})=>{o={credentials:"same-origin",...o};const m=(o.method||"GET").toUpperCase();if(m!=="GET"&&CSRF)o.headers={...(o.headers||{}),"X-CSRF-Token":CSRF};
+ return _fetch(u,o).then(r=>{if(r.status===401&&!String(u).includes("/api/auth/"))showAuth();return r})};
+const aerr=t=>{$("#auth-err").textContent=t||""};
+function showAuth(){USER=null;CSRF=null;$("#auth").classList.add("on");$("nav").inert=true;$("main").inert=true}
+function tab(n){const l=n==="login";$("#f-login").hidden=!l;$("#f-signup").hidden=l;$("#tab-login").classList.toggle("on",l);$("#tab-signup").classList.toggle("on",!l);aerr("")}
+$("#tab-login").onclick=()=>tab("login");$("#tab-signup").onclick=()=>tab("signup");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pw]");if(b){const i=$("#"+b.dataset.pw),h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"Hide":"Show"}});
+$("#s-age").oninput=e=>{$("#s-minor").hidden=!(+e.target.value>=13&&+e.target.value<18)};
+$("#s-pass").oninput=e=>{const v=e.target.value,n=v.length;$("#s-pwhint").textContent=n<10?`At least 10 characters (${n}/10). A few random words works well.`:n<14?"Acceptable. Longer is stronger.":"Strong length. Avoid common phrases."};
+function onAuthed(d){USER=d.user;CSRF=d.csrf;$("#auth").classList.remove("on");$("nav").inert=false;$("main").inert=false;
+ $("#who").textContent=USER.first_name;$("#acct-info").innerHTML=`<div class="kv"><span>Name</span><span>${esc(USER.first_name)} ${esc(USER.last_name)}</span></div><div class="kv"><span>Email</span><span>${esc(USER.email)}</span></div><div class="kv"><span>Age</span><span>${esc(USER.age)}</span></div><div class="kv"><span>Sex</span><span>${esc(String(USER.sex).replace(/_/g," "))}</span></div>`;
+ const a=+USER.age;A.age_group=a<18?"under_18":a<40?"18_39":a<65?"40_64":"65_plus";A.sex=["female","male","intersex"].includes(USER.sex)?USER.sex:"";
+ if(!booted){booted=true;initHero()}go("home")}
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+$("#f-login").onsubmit=async e=>{e.preventDefault();aerr("");try{const r=await post("/api/auth/login",{email:$("#l-email").value,password:$("#l-pass").value}),d=await r.json();if(!r.ok)return aerr(d.error);$("#l-pass").value="";onAuthed(d)}catch{aerr("Can't reach the server.")}};
+$("#f-signup").onsubmit=async e=>{e.preventDefault();aerr("");if(!$("#s-terms").checked)return aerr("Please agree to the Terms and Conditions to continue.");
+ const b={first_name:$("#s-first").value,last_name:$("#s-last").value,age:+$("#s-age").value,sex:$("#s-sex").value,email:$("#s-email").value,password:$("#s-pass").value,accepted_terms:true,terms_version:TV};
+ try{const r=await post("/api/auth/signup",b),d=await r.json();if(!r.ok)return aerr(d.error);$("#s-pass").value="";onAuthed(d)}catch{aerr("Can't reach the server.")}};
+$("#logout").onclick=async()=>{try{await fetch("/api/auth/logout",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})}catch{}location.reload()};
+$("#del-go").onclick=async()=>{$("#del-err").textContent="";const r=await fetch("/api/account",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#del-pw").value})});const d=await r.json();if(!r.ok)return $("#del-err").textContent=d.error;location.reload()};
+(async()=>{try{const t=await _fetch("/api/auth/terms").then(r=>r.json());TV=t.version;$("#terms-text").textContent=t.text}catch{}
+ const r=await fetch("/api/me");if(r.ok)onAuthed(await r.json());else showAuth()})();
+</script></body></html>

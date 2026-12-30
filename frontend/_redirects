@@ -1,0 +1,2 @@
+# Replace the address below with YOUR Render address (keep /api/:splat at the end), then save.
+/api/*  https://REPLACE-WITH-YOUR-RENDER-ADDRESS.onrender.com/api/:splat  200!

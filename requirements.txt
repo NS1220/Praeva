@@ -1,0 +1,18 @@
+flask>=3.0
+
+flask-limiter>=3.5
+pydantic>=2.6
+python-dotenv>=1.0
+numpy>=1.26
+nibabel>=5.2
+pydicom>=2.4
+scikit-image>=0.22
+trimesh>=4.0
+google-genai>=1.0
+openai>=1.40
+anthropic>=0.40
+# Optional, for the imaging model (install when you have weights):
+# torch
+# monai
+cryptography>=42
+gunicorn>=22

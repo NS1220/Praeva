@@ -1,0 +1,6 @@
+3D anatomy models: Z-Anatomy, "the open source atlas of anatomy" (https://www.z-anatomy.com).
+Licensed under Creative Commons Attribution-ShareAlike (CC BY-SA); see z-anatomy.com for the exact licence terms and full credits.
+Modifications by this project: exported from the Z-Anatomy Blender file to glTF/GLB, curve-based vessels and nerves converted to meshes,
+large groups simplified (Decimate) and Draco-compressed for web display, materials replaced by flat colours approximated from the
+atlas materials. Muscle origin/insertion markers, labels and reference geometry were not exported.
+These converted models remain under CC BY-SA. They are generic reference anatomy, not patient anatomy.
