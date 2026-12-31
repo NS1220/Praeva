@@ -1,4 +1,4 @@
-import os, uuid, shutil, tempfile, logging
+import os, time, threading, uuid, shutil, tempfile, logging
 from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, jsonify, request, send_from_directory, Response, g
@@ -21,6 +21,7 @@ def client_ip():  # Netlify passes the real visitor IP in this header; otherwise
 limiter = Limiter(client_ip, app=app, default_limits=["120/minute"], storage_uri="memory://")
 logging.basicConfig(level=logging.INFO)  # request bodies and metadata are never logged
 
+JOBS = {}  # assessment_id -> {uid, t, status, result}; in memory only, short lived
 SESSIONS = {}  # scan_id -> (tmpdir, volume dict, owner user id). Deleted on request, logout or restart.
 def purge_user_scans(uid):
     for k in [k for k, v in SESSIONS.items() if v[2] == uid]:
@@ -75,18 +76,37 @@ def assess():
     if hits:  # independent of any LLM
         return jsonify(emergency=True, message=safety.EMERGENCY_MESSAGE, minor_notice=notice, urgency="emergency")
     prompt = "<patient_data>" + p.model_dump_json(exclude={"consent_to_save", "accepted_disclaimers"}) + "</patient_data>"
+    # Run the AI call in the background and let the browser poll: proxies such as Netlify cut requests off after ~26 s.
+    now = time.time()
+    for k in [k for k, v in JOBS.items() if now - v["t"] > 1800]: JOBS.pop(k, None)
+    jid = uuid.uuid4().hex
+    JOBS[jid] = {"uid": g.user_id, "t": now, "status": "pending"}
+    threading.Thread(target=_assess_job, daemon=True, args=(jid, g.user_id, prompt, request.args.get("provider"), notice, p.consent_to_save)).start()
+    return jsonify(job=jid, status="pending"), 202
+
+def _assess_job(jid, uid, prompt, preferred, notice, save):
     try:
-        raw, used = ai_providers.complete_json(SYSTEM, prompt, preferred=request.args.get("provider"))
+        raw, used = ai_providers.complete_json(SYSTEM, prompt, preferred=preferred)
         result = Assessment(**raw)
+        out = result.model_dump()
+        out.update(provider=used, minor_notice=notice, emergency=False,
+                   disclaimer="Preliminary information only. AI-generated results may be inaccurate or incomplete and are not a diagnosis or medical advice. Your submission was processed by a third-party AI provider that may collect it.")
+        if save: out["saved_id"] = db.save_assessment(uid, result.urgency, used, out)
+        JOBS[jid].update(status="done", result=out)
     except ai_providers.ProviderError as e:
-        return jsonify(error="No AI provider is available", detail=str(e)), 503
+        JOBS[jid].update(status="error", result={"error": "No AI provider is available", "detail": str(e)})
     except ValidationError:
-        return jsonify(error="The AI response did not match the required format. Please try again."), 502
-    out = result.model_dump()
-    out.update(provider=used, minor_notice=notice, emergency=False,
-               disclaimer="Preliminary information only. AI-generated results may be inaccurate or incomplete and are not a diagnosis or medical advice. Your submission was processed by a third-party AI provider that may collect it.")
-    if p.consent_to_save: out["saved_id"] = db.save_assessment(g.user_id, result.urgency, used, out)
-    return jsonify(out)
+        JOBS[jid].update(status="error", result={"error": "The AI response did not match the required format. Please try again."})
+    except Exception:
+        JOBS[jid].update(status="error", result={"error": "Something went wrong while analysing. Please try again."})
+
+@app.get("/api/assess/<jid>")
+def assess_result(jid):
+    j = JOBS.get(jid)
+    if not j or j["uid"] != g.user_id: return jsonify(error="Result not found. It may have expired; please run the assessment again."), 404
+    if j["status"] == "pending": return jsonify(status="pending")
+    JOBS.pop(jid, None)
+    return jsonify(status=j["status"], **j["result"])
 
 @app.post("/api/providers/<name>/test")
 @limiter.limit("6/minute")
