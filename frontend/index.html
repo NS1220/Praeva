@@ -164,8 +164,12 @@ $("#next").onclick=async()=>{collect();
  const list=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
  const body={age_group:A.age_group,sex:A.sex||null,symptoms:A.symptoms,duration:A.duration,severity:A.severity,conditions:list(A.conditions),medications:list(A.medications),notes:A.notes,consent_to_save:A.consent};
  if(!await askConsent())return;body.accepted_disclaimers=true;
- $("#result").innerHTML=`<div class="card">Checking for emergency signs, then analysing...</div>`;
- try{const r=await fetch("/api/assess",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});showResult(await r.json(),r.ok)}catch{$("#result").innerHTML=`<div class="card">Can't reach the server. Check that the backend is running.</div>`}};
+ $("#result").innerHTML=`<div class="card">Checking for emergency signs, then analysing. This can take up to a minute...</div>`;
+ try{const r=await fetch("/api/assess",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();
+  if(r.status!==202)return showResult(d,r.ok);
+  for(let i=0;i<100;i++){await new Promise(x=>setTimeout(x,2000));const q=await fetch("/api/assess/"+d.job);if(q.status===401)return;const e=await q.json();
+   if(e.status==="pending")continue;return showResult(e,e.status==="done")}
+  showResult({error:"This is taking too long. Please try again."},false)}catch{$("#result").innerHTML=`<div class="card">Can't reach the server. Check that the backend is running.</div>`}};
 function showResult(d,ok){const R=$("#result");
  if(d.emergency)return R.innerHTML=`<div class="alert"><b>Possible emergency</b><p>${esc(d.message)}</p></div>`;
  if(!ok)return R.innerHTML=`<div class="card"><b>${esc(d.error)}</b><p class="muted">${esc(d.detail||"")}</p></div>`;
